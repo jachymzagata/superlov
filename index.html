@@ -145,13 +145,6 @@
     }
     .btn-outline:hover { background: rgba(212, 175, 55, 0.08); box-shadow: none; }
 
-    .btn-dark {
-      background: var(--bg-elevated);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: var(--text-main);
-    }
-    .btn-dark:hover { border-color: var(--gold); box-shadow: none; }
-
     .btn-small {
       display: inline-block;
       width: auto;
@@ -213,7 +206,6 @@
     .opt-btn.wrong { background: rgba(217, 74, 84, 0.22); border-color: var(--danger); color: #f7b0b5; }
     .opt-btn.eliminated { opacity: 0.25; text-decoration: line-through; pointer-events: none; }
 
-    /* Vylepšený vizuál žebříčku proti Lovci */
     .duel-meta {
       display: flex;
       justify-content: space-between;
@@ -227,7 +219,7 @@
     .board {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
       margin: 8px 0 20px;
       padding: 12px;
       background: rgba(9, 9, 11, 0.6);
@@ -239,11 +231,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 10px 14px;
+      padding: 7px 14px;
       border-radius: 8px;
       background: var(--bg-elevated);
       border: 1px solid rgba(255, 255, 255, 0.05);
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       color: var(--text-muted);
       font-weight: 600;
       transition: all 0.3s ease;
@@ -287,8 +279,6 @@
     .badge-player { background: var(--gold); color: #0e0d0a; }
     .badge-hunter { background: var(--danger); color: #fff; }
 
-    .offer-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-
     .status-msg {
       text-align: center;
       font-size: 0.92rem;
@@ -309,7 +299,6 @@
   </style>
 </head>
 <body>
-  <!-- Nahraj vedle index.html na GitHub soubor hudba.mp3 -->
   <audio id="bgMusic" src="hudba.mp3" loop preload="auto"></audio>
 
   <div class="app">
@@ -321,17 +310,17 @@
       <h1>SUPER Superlov</h1>
       <div class="divider"></div>
       <p>
-        Žádné obyčejné dárky pod stromečkem. Čeká tě rychlá rozehřávačka a pak souboj na žebříčku proti Lovci Jáchymovi. 
-        Otázky se pokaždé náhodně zamíchají, takže můžeš hrát klidně víckrát.
+        Nejprve rychlá rozehřávačka na 9 otázek a pak souboj na žebříčku. 
+        Témata: klasika, filmy, hudba, filozofie, matika a trocha chemie s biologií.
       </p>
-      <button class="btn" onclick="startRound1()">Spustit 1. kolo</button>
+      <button class="btn" onclick="startRound1()">Začít hru</button>
     </div>
 
     <!-- 1. KOLO -->
     <div id="screen-r1" class="screen">
       <div class="top-bar">
         <span>1. kolo</span>
-        <span class="timer" id="r1-timer">60 s</span>
+        <span class="timer" id="r1-timer">90 s</span>
         <span class="bank" id="r1-bank">0 Kč</span>
       </div>
       <div class="question-box" id="r1-question"></div>
@@ -339,22 +328,22 @@
       <div class="status-msg" id="r1-status"></div>
     </div>
 
-    <!-- VÝBĚR NABÍDKY -->
+    <!-- MEZIKOLO (JEDNA NABÍDKA) -->
     <div id="screen-offers" class="screen">
-      <h2>Nabídky Lovce Jáchyma</h2>
+      <h2>První kolo máš za sebou</h2>
       <div class="divider"></div>
       <p id="offers-intro"></p>
-      <div class="offer-grid" id="offer-buttons"></div>
+      <button class="btn" onclick="startRound2()">Pokračovat na žebříček</button>
     </div>
 
     <!-- 2. KOLO -->
     <div id="screen-r2" class="screen">
       <div class="top-bar">
-        <span>Lovec: <strong style="color:#ff8088">Jáchym</strong></span>
+        <span>Steli vs <strong style="color:#ff8088">Jáchym</strong></span>
         <span class="bank" id="r2-prize-label"></span>
       </div>
       <div class="duel-meta">
-        <span id="gap-label">Náskok: 2 pole</span>
+        <span id="gap-label">Náskok: 3 pole</span>
         <button class="btn btn-outline btn-small" id="lifelineBtn" onclick="useLifeline()">Nápověda 50:50</button>
       </div>
       <div class="board" id="board"></div>
@@ -371,39 +360,51 @@
       <div class="result-box">
         <p id="end-desc" style="color:var(--text-main); margin-bottom:0; font-size:1.05rem;"></p>
       </div>
-      <button class="btn" onclick="startRound1()">Hrát znovu (jiné otázky)</button>
+      <button class="btn" onclick="startRound1()">Hrát znovu</button>
     </div>
   </div>
 
   <script>
     /* =====================================================================
-       ODMĚNY A OTÁZKY (snadno si je upravíš nebo dopíšeš další)
+       1. JEDINÁ ODMĚNA (tady si ji jednoduše přepíšeš)
        ===================================================================== */
-    const REWARDS = {
-      low:    "Káva + zákusek (doladíš)",
-      medium: "Společná večeře (doladíš)",
-      high:   "Filmový večer + překvapení (doladíš)"
-    };
-const ROUND1_POOL = [
+    const REWARD = "Tvoje finální odměna (doplníš)";
+
+    /* =====================================================================
+       2. OTÁZKY, KTERÉ SE UKÁŽOU 100 % (vždy v každé hře)
+       Sem si přesuň nebo dopiš cokoliv, co tam chceš mít zaručeně.
+       ===================================================================== */
+    const GUARANTEED_R1 = [
       { q: "Jak se jmenuje tajemný cizinec (ďábel), který na začátku románu Mistr a Markétka navštíví Moskvu?", opts: ["Woland", "Korovjev", "Azazello"], correct: 0 },
+      { q: "Která organela v eukaryotické buňce je hlavním místem tvorby ATP (buněčného dýchání)?", opts: ["Ribozom", "Mitochondrie", "Golgiho aparát"], correct: 1 }
+    ];
+
+    const GUARANTEED_R2 = [
+      { q: "Jaké je hlavní motto na začátku Mistrova románu v díle Mistr a Markétka (co pronese ďábel Woland)?", opts: ["Rukopisy nehoří", "Všechno je povoleno", "Pravda je jen iluze"], correct: 0 },
+      { q: "Jaké pH má vodný roztok, ve kterém je koncentrace iontů H₃O⁺ rovna 10⁻⁴ mol/l?", opts: ["pH 4", "pH 10", "pH 14"], correct: 0 }
+    ];
+
+    /* =====================================================================
+       3. OSTATNÍ OTÁZKY (náhodně doplní zbytek kola)
+       ===================================================================== */
+    const ROUND1_POOL = [
       { q: "Jaká je hodnota výrazu log₂(32)?", opts: ["4", "5", "6"], correct: 1 },
       { q: "Který režisér natočil film Pulp Fiction?", opts: ["Martin Scorsese", "Steven Spielberg", "Quentin Tarantino"], correct: 2 },
       { q: "Který český skladatel napsal operu Rusalka?", opts: ["Bedřich Smetana", "Antonín Dvořák", "Leoš Janáček"], correct: 1 },
       { q: "Ve kterém městě se odehrává děj románu Cizinec od Alberta Camuse?", opts: ["Paříž", "Marseille", "Alžír"], correct: 2 },
       { q: "Jak se jmenuje pokusná myš v románu Růže pro Algernon od Daniela Keyese?", opts: ["Algernon", "Charlie", "Remy"], correct: 0 },
       { q: "Jaký je výsledek výrazu 3! ?", opts: ["3", "6", "9"], correct: 1 },
-      { q: "Která organela v eukaryotické buňce je hlavním místem tvorby ATP (buněčného dýchání)?", opts: ["Ribozom", "Mitochondrie", "Golgiho aparát"], correct: 1 },
       { q: "Kdo je autorem výroku „Myslím, tedy jsem“ (Cogito, ergo sum)?", opts: ["René Descartes", "Immanuel Kant", "Baruch Spinoza"], correct: 0 },
       { q: "Kolik je sin(30°)?", opts: ["1/2", "√2 / 2", "√3 / 2"], correct: 0 },
       { q: "Který skladatel složil cyklus symfonických básní Má vlast?", opts: ["Antonín Dvořák", "Bedřich Smetana", "Bohuslav Martinů"], correct: 1 },
-      { q: "Jak se jmenuje vyšetřovatel, který ve Zločinu a trestu postupně odhaluje Raskolnikovovu vinu?", opts: ["Svidrigajlov", "Porfirij Petrovič", "Razumichin"], correct: 1 }
+      { q: "Jak se jmenuje vyšetřovatel, který ve Zločinu a trestu postupně odhaluje Raskolnikovovu vinu?", opts: ["Svidrigajlov", "Porfirij Petrovič", "Razumichin"], correct: 1 },
+      { q: "Který plyn vzniká při reakci zinku s kyselinou chlorovodíkovou (HCl)?", opts: ["Kyslík", "Vodík", "Oxid uhličitý"], correct: 1 },
+      { q: "Který vitamin je rozpustný v tucích (ne ve vodě)?", opts: ["Vitamin C", "Vitamin B12", "Vitamin D"], correct: 2 }
     ];
 
     const ROUND2_POOL = [
-      { q: "Jaké je hlavní motto na začátku Mistrova románu v díle Mistr a Markétka (co pronese ďábel Woland)?", opts: ["Rukopisy nehoří", "Všechno je povoleno", "Pravda je jen iluze"], correct: 0 },
       { q: "V povídce Bílé noci od Dostojevského čeká Nastenka na svého snoubence přesně:", opts: ["Jeden rok", "Tři měsíce", "Dva roky"], correct: 0 },
       { q: "Jak se jmenuje dívka v románu Zločin a trest, která Raskolnikovovi pomáhá k duchovní obrodě a následuje ho na Sibiř?", opts: ["Duňa", "Soňa Marmeladovová", "Aljona Ivanovna"], correct: 1 },
-      { q: "Jaké pH má vodný roztok, ve kterém je koncentrace iontů H₃O⁺ rovna 10⁻⁴ mol/l?", opts: ["pH 4", "pH 10", "pH 14"], correct: 0 },
       { q: "Která dusíkatá báze se nachází v RNA, ale v DNA ji nahrazuje thymin?", opts: ["Cytosin", "Uracil", "Guanin"], correct: 1 },
       { q: "Který filozof je autorem podobenství o jeskyni (stíny na stěně jako obraz smyslového světa)?", opts: ["Aristotelés", "Platón", "Sókratés"], correct: 1 },
       { q: "V jakém roce měl premiéru první díl filmu The Godfather?", opts: ["1968", "1972", "1979"], correct: 1 },
@@ -415,7 +416,9 @@ const ROUND1_POOL = [
       { q: "Když hodíš dvěma šestistěnnými kostkami, jaká je pravděpodobnost, že padne součet 10?", opts: ["1 / 12", "1 / 9", "1 / 6"], correct: 0 },
       { q: "Kolik existuje způsobů, jak seřadit 4 různé knihy do řady na poličce?", opts: ["12", "16", "24"], correct: 2 },
       { q: "Který filozof formuloval koncept kategorického imperativu?", opts: ["Friedrich Nietzsche", "Immanuel Kant", "Arthur Schopenhauer"], correct: 1 },
-      { q: "Jakou roli hraje Charlie Gordon na začátku románu Růže pro Algernon, než podstoupí operaci?", opts: ["Pracuje v pekárně jako uklízeč", "Je knihovník", "Učí na základní škole"], correct: 0 }
+      { q: "Jakou roli hraje Charlie Gordon na začátku románu Růže pro Algernon, než podstoupí operaci?", opts: ["Pracuje v pekárně jako uklízeč", "Je knihovník", "Učí na základní škole"], correct: 0 },
+      { q: "Kolik chromozomů má normální lidská tělní (somatická) buňka?", opts: ["23", "44", "46"], correct: 2 },
+      { q: "Který chemický děj znamená odevzdání elektronů (zvýšení oxidačního čísla)?", opts: ["Redukce", "Oxidace", "Neutralizace"], correct: 1 }
     ];
 
     /* ================= OVLÁDÁNÍ MP3 HUDBY ================= */
@@ -447,10 +450,11 @@ const ROUND1_POOL = [
     }
 
     let r1Set = [], r2Set = [];
-    let r1Index = 0, r1Bank = 0, r1Time = 60, r1TimerId = null;
-    let playerPos = 2, hunterPos = 0, chosenReward = "", r2Index = 0;
+    let r1Index = 0, r1Bank = 0, r1Time = 90, r1TimerId = null;
+    let playerPos = 3, hunterPos = 0, r2Index = 0;
     let lifelineUsed = false;
-    const FINISH_POS = 7;
+    const R1_COUNT = 9;
+    const FINISH_POS = 10;
 
     function showScreen(id) {
       document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
@@ -459,13 +463,18 @@ const ROUND1_POOL = [
 
     function startRound1() {
       clearInterval(r1TimerId);
-      r1Set = shuffle(ROUND1_POOL).slice(0, 6);
-      r2Set = shuffle(ROUND2_POOL);
 
-      r1Index = 0; r1Bank = 0; r1Time = 60;
+      // Guaranteed otázky + náhodný zbytek do R1_COUNT
+      const r1Extras = shuffle(ROUND1_POOL).slice(0, Math.max(0, R1_COUNT - GUARANTEED_R1.length));
+      r1Set = shuffle([...GUARANTEED_R1, ...r1Extras]);
+
+      // Guaranteed otázky do 2. kola + náhodně zamíchaný zbytek
+      r2Set = shuffle([...GUARANTEED_R2, ...ROUND2_POOL]);
+
+      r1Index = 0; r1Bank = 0; r1Time = 90;
       document.getElementById("r1-bank").textContent = "0 Kč";
       const timerEl = document.getElementById("r1-timer");
-      timerEl.textContent = "60 s";
+      timerEl.textContent = "90 s";
       timerEl.classList.remove("urgent");
       showScreen("screen-r1");
       renderR1();
@@ -476,7 +485,7 @@ const ROUND1_POOL = [
         if (r1Time <= 10 && r1Time > 0) timerEl.classList.add("urgent");
         if (r1Time <= 0) {
           clearInterval(r1TimerId);
-          goToOffers();
+          goToMiddle();
         }
       }, 1000);
     }
@@ -484,7 +493,7 @@ const ROUND1_POOL = [
     function renderR1() {
       if (r1Index >= r1Set.length) {
         clearInterval(r1TimerId);
-        goToOffers();
+        goToMiddle();
         return;
       }
       const q = r1Set[r1Index];
@@ -510,46 +519,30 @@ const ROUND1_POOL = [
         btn.classList.add("correct");
         r1Bank += 10000;
         document.getElementById("r1-bank").textContent = r1Bank.toLocaleString("cs-CZ") + " Kč";
-        document.getElementById("r1-status").textContent = "Správně! +10 000 Kč";
+        document.getElementById("r1-status").textContent = "Správně (+10 000 Kč)";
       } else {
         btn.classList.add("wrong");
         allBtns[q.correct].classList.add("correct");
-        document.getElementById("r1-status").textContent = "Vedle — jede se dál.";
+        document.getElementById("r1-status").textContent = "Vedle, jedeme dál.";
       }
       setTimeout(() => { r1Index++; renderR1(); }, 950);
     }
 
-    function goToOffers() {
+    function goToMiddle() {
       document.getElementById("offers-intro").textContent =
-        `V 1. kole jsi nasbírala ${r1Bank.toLocaleString("cs-CZ")} Kč. Vyber si, odkud na žebříčku začneš proti Jáchymovi:`;
-      const container = document.getElementById("offer-buttons");
-      container.innerHTML = "";
-
-      const offers = [
-        { cls: "",            label: `Vyšší nabídka: ${REWARDS.high}`,     start: 1, reward: REWARDS.high },
-        { cls: "btn-dark",    label: `Střední nabídka: ${REWARDS.medium}`, start: 2, reward: REWARDS.medium },
-        { cls: "btn-outline", label: `Nižší nabídka: ${REWARDS.low}`,      start: 3, reward: REWARDS.low }
-      ];
-      offers.forEach(o => {
-        const b = document.createElement("button");
-        b.className = "btn " + o.cls;
-        b.textContent = o.label;
-        b.onclick = () => startRound2(o.start, o.reward);
-        container.appendChild(b);
-      });
+        `V prvním kole máš ${r1Bank.toLocaleString("cs-CZ")} Kč. Teď začíná souboj na žebříčku o: ${REWARD}.`;
       showScreen("screen-offers");
     }
 
-    function startRound2(startPos, reward) {
-      playerPos = startPos;
+    function startRound2() {
+      playerPos = 3;
       hunterPos = 0;
-      chosenReward = reward;
       r2Index = 0;
       lifelineUsed = false;
       const lBtn = document.getElementById("lifelineBtn");
       lBtn.disabled = false;
       lBtn.textContent = "Nápověda 50:50";
-      document.getElementById("r2-prize-label").textContent = chosenReward;
+      document.getElementById("r2-prize-label").textContent = REWARD;
       showScreen("screen-r2");
       renderBoard();
       renderR2();
@@ -575,19 +568,19 @@ const ROUND1_POOL = [
       board.innerHTML = "";
       const gap = playerPos - hunterPos;
       document.getElementById("gap-label").textContent =
-        gap > 1 ? `Náskok: ${gap} pole` : (gap === 1 ? "Pozor, je hned za tebou!" : "Srovnáno!");
+        gap > 1 ? `Náskok: ${gap} pole` : (gap === 1 ? "Rozdíl: 1 pole" : "Srovnáno");
 
       for (let i = 0; i <= FINISH_POS; i++) {
         const div = document.createElement("div");
         if (i === FINISH_POS) {
           div.className = "step finish";
-          div.textContent = "Cíl — Výhra";
+          div.textContent = "Cíl";
         } else {
           div.className = "step";
           let badges = "";
           if (i === hunterPos) {
             div.classList.add("hunter-pos");
-            badges += `<span class="badge badge-hunter">Lovec Jáchym</span>`;
+            badges += `<span class="badge badge-hunter">Jáchym</span>`;
           }
           if (i === playerPos) {
             div.classList.add("player-pos");
@@ -623,19 +616,19 @@ const ROUND1_POOL = [
       if (choice === q.correct) {
         btn.classList.add("correct");
         playerPos++;
-        msg = "Správně! O krok blíž k cíli.";
+        msg = "Správně.";
       } else {
         btn.classList.add("wrong");
         allBtns[q.correct].classList.add("correct");
-        msg = "Tady to nevyšlo — zůstáváš na místě.";
+        msg = "Špatně — zůstáváš na místě.";
       }
 
       const hunterCorrect = Math.random() < 0.72;
       if (hunterCorrect) {
         hunterPos++;
-        msg += " Lovec Jáchym se taky posouvá.";
+        msg += " Jáchym se posouvá o krok.";
       } else {
-        msg += " Lovec Jáchym se spletl!";
+        msg += " Jáchym se spletl.";
       }
 
       document.getElementById("r2-status").textContent = msg;
@@ -655,13 +648,13 @@ const ROUND1_POOL = [
 
     function endGame(won) {
       if (won) {
-        document.getElementById("end-title").textContent = "Utekla jsi!";
+        document.getElementById("end-title").textContent = "Máš to v kapse";
         document.getElementById("end-desc").textContent =
-          `Gratuluju, porazila jsi Lovce Jáchyma. Vyhráváš: ${chosenReward}.`;
+          `Vyhrála jsi. Odměna: ${REWARD}.`;
       } else {
-        document.getElementById("end-title").textContent = "Chycena!";
+        document.getElementById("end-title").textContent = "Tentokrát tě dohnal";
         document.getElementById("end-desc").textContent =
-          `Lovec Jáchym tě tentokrát dohnal. Můžeš si dát odvetu — nebo se na odměně (${chosenReward}) stejně domluvíte.`;
+          `Můžeš si dát odvetu — a na odměně (${REWARD}) se stejně domluvíme.`;
       }
       showScreen("screen-end");
     }
