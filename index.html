@@ -310,7 +310,7 @@
       <h1>SUPER Superlov</h1>
       <div class="divider"></div>
       <p>
-        Nejprve rychlá rozehřávačka na a pak souboj na žebříčku. 
+        Nejprve rychlá rozehřávačka a pak souboj na žebříčku.
       </p>
       <button class="btn" onclick="startRound1()">Začít hru</button>
     </div>
@@ -365,19 +365,17 @@
 
   <script>
     /* =====================================================================
-       1. JEDINÁ ODMĚNA (tady si ji jednoduše přepíšeš)
+       1. JEDINÁ ODMĚNA
        ===================================================================== */
-    const REWARD = "Tvoje finální odměna (doplníš)";
+    const REWARD = "Půjdeme spolu do kina";
 
     /* =====================================================================
        2. OTÁZKY, KTERÉ SE UKÁŽOU 100 % (vždy v každé hře)
-       Sem si přesuň nebo dopiš cokoliv, co tam chceš mít zaručeně.
        ===================================================================== */
     const GUARANTEED_R1 = [
-      { q: "Jak se jmenuje tajemný cizinec (ďábel), který na začátku románu Mistr a Markétka navštíví Moskvu?", opts: ["Woland", "Korovjev", "Azazello"], correct: 0 },
-      { q: "Která organela v eukaryotické buňce je hlavním místem tvorby ATP (buněčného dýchání)?", opts: ["Ribozom", "Mitochondrie", "Golgiho aparát"], correct: 1 },
-      { q: "Kdo je GOAT?", opts: ["Charlie Kirk", "Radek Šlechta", "Radka Kuntová"], correct: 2 }
-    ];
+    { q: "Která organela v eukaryotické buňce je hlavním místem tvorby ATP (buněčného dýchání)?", opts: ["Ribozom", "Mitochondrie", "Golgiho aparát"], correct: 1 },
+    { q: "Kdo je GOAT?", opts: ["Charlie Kirk", "Radek Šlechta", "Radka Kuntová"], correct: 2 }
+  ];
 
     const GUARANTEED_R2 = [
       { q: "Jaké je hlavní motto na začátku Mistrova románu v díle Mistr a Markétka (co pronese ďábel Woland)?", opts: ["Rukopisy nehoří", "Všechno je povoleno", "Pravda je jen iluze"], correct: 0 },
@@ -389,6 +387,7 @@
        ===================================================================== */
     const ROUND1_POOL = [
       { q: "Jaká je hodnota výrazu log₂(32)?", opts: ["4", "5", "6"], correct: 1 },
+      { q: "Jak se jmenuje tajemný cizinec, který na začátku románu Mistr a Markétka navštíví Moskvu?", opts: ["Woland", "Korovjev", "Azazello"], correct: 0 },
       { q: "Který režisér natočil film Pulp Fiction?", opts: ["Martin Scorsese", "Steven Spielberg", "Quentin Tarantino"], correct: 2 },
       { q: "Který český skladatel napsal operu Rusalka?", opts: ["Bedřich Smetana", "Antonín Dvořák", "Leoš Janáček"], correct: 1 },
       { q: "Ve kterém městě se odehrává děj románu Cizinec od Alberta Camuse?", opts: ["Paříž", "Marseille", "Alžír"], correct: 2 },
@@ -449,6 +448,12 @@
       return a;
     }
 
+    function formatPoints(n) {
+      if (n === 1) return "1 bod";
+      if (n >= 2 && n <= 4) return `${n} body`;
+      return `${n} bodů`;
+    }
+
     let r1Set = [], r2Set = [];
     let r1Index = 0, r1Bank = 0, r1Time = 90, r1TimerId = null;
     let playerPos = 3, hunterPos = 0, r2Index = 0;
@@ -472,7 +477,7 @@
       r2Set = shuffle([...GUARANTEED_R2, ...ROUND2_POOL]);
 
       r1Index = 0; r1Bank = 0; r1Time = 90;
-      document.getElementById("r1-bank").textContent = "0 bodů";
+      document.getElementById("r1-bank").textContent = formatPoints(0);
       const timerEl = document.getElementById("r1-timer");
       timerEl.textContent = "90 s";
       timerEl.classList.remove("urgent");
@@ -518,8 +523,8 @@
       if (choice === q.correct) {
         btn.classList.add("correct");
         r1Bank += 1;
-      document.getElementById("r1-bank").textContent = r1Bank + (r1Bank === 1 ? " bod" : (r1Bank >= 2 && r1Bank <= 4 ? " body" : " bodů"));
-      document.getElementById("r1-status").textContent = "Správně (+1 bod)";
+        document.getElementById("r1-bank").textContent = formatPoints(r1Bank);
+        document.getElementById("r1-status").textContent = "Správně (+1 bod)";
       } else {
         btn.classList.add("wrong");
         allBtns[q.correct].classList.add("correct");
@@ -530,7 +535,7 @@
 
     function goToMiddle() {
       document.getElementById("offers-intro").textContent =
-      `V prvním kole jsi získala ${r1Bank} ${r1Bank === 1 ? "bod" : (r1Bank >= 2 && r1Bank <= 4 ? "body" : "bodů")}. Teď začíná souboj na žebříčku o: ${REWARD}.`;
+      `V prvním kole jsi získala ${formatPoints(r1Bank)}. Teď začíná souboj na žebříčku — co je ve hře, uvidíš až na konci.`;
       showScreen("screen-offers");
     }
 
@@ -542,7 +547,7 @@
       const lBtn = document.getElementById("lifelineBtn");
       lBtn.disabled = false;
       lBtn.textContent = "Nápověda 50:50";
-      document.getElementById("r2-prize-label").textContent = REWARD;
+      document.getElementById("r2-prize-label").textContent = "Finále";
       showScreen("screen-r2");
       renderBoard();
       renderR2();
