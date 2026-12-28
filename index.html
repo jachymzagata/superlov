@@ -319,7 +319,7 @@
     <div id="screen-r1" class="screen">
       <div class="top-bar">
         <span>1. kolo</span>
-        <span class="timer" id="r1-timer">90 s</span>
+        <span class="timer" id="r1-timer">60 s</span>
         <span class="bank" id="r1-bank">0 bodů</span>
       </div>
       <div class="question-box" id="r1-question"></div>
@@ -367,15 +367,15 @@
     /* =====================================================================
        1. JEDINÁ ODMĚNA
        ===================================================================== */
-    const REWARD = "Půjdeme spolu do kina";
+    const REWARD = "Teď spolu můžeme jít do kina";
 
     /* =====================================================================
        2. OTÁZKY, KTERÉ SE UKÁŽOU 100 % (vždy v každé hře)
        ===================================================================== */
     const GUARANTEED_R1 = [
-    { q: "Která organela v eukaryotické buňce je hlavním místem tvorby ATP (buněčného dýchání)?", opts: ["Ribozom", "Mitochondrie", "Golgiho aparát"], correct: 1 },
-    { q: "Kdo je GOAT?", opts: ["Charlie Kirk", "Radek Šlechta", "Radka Kuntová"], correct: 2 }
-  ];
+      { q: "Která organela v eukaryotické buňce je hlavním místem tvorby ATP (buněčného dýchání)?", opts: ["Ribozom", "Mitochondrie", "Golgiho aparát"], correct: 1 },
+      { q: "Kdo je GOAT?", opts: ["Charlie Kirk", "Radek Šlechta", "Radka Kuntová"], correct: 2 },
+    ];
 
     const GUARANTEED_R2 = [
       { q: "Jaké je hlavní motto na začátku Mistrova románu v díle Mistr a Markétka (co pronese ďábel Woland)?", opts: ["Rukopisy nehoří", "Všechno je povoleno", "Pravda je jen iluze"], correct: 0 },
@@ -455,7 +455,7 @@
     }
 
     let r1Set = [], r2Set = [];
-    let r1Index = 0, r1Bank = 0, r1Time = 90, r1TimerId = null;
+    let r1Index = 0, r1Bank = 0, r1Time = 60, r1TimerId = null;
     let playerPos = 3, hunterPos = 0, r2Index = 0;
     let lifelineUsed = false;
     const R1_COUNT = 9;
@@ -476,10 +476,10 @@
       // Guaranteed otázky do 2. kola + náhodně zamíchaný zbytek
       r2Set = shuffle([...GUARANTEED_R2, ...ROUND2_POOL]);
 
-      r1Index = 0; r1Bank = 0; r1Time = 90;
+      r1Index = 0; r1Bank = 0; r1Time = 60;
       document.getElementById("r1-bank").textContent = formatPoints(0);
       const timerEl = document.getElementById("r1-timer");
-      timerEl.textContent = "90 s";
+      timerEl.textContent = "60 s";
       timerEl.classList.remove("urgent");
       showScreen("screen-r1");
       renderR1();
@@ -535,7 +535,7 @@
 
     function goToMiddle() {
       document.getElementById("offers-intro").textContent =
-      `V prvním kole jsi získala ${formatPoints(r1Bank)}. Teď začíná souboj na žebříčku — co je ve hře, uvidíš až na konci.`;
+        `V prvním kole jsi získala ${formatPoints(r1Bank)}. Teď začíná souboj na žebříčku — hezky se snaž.`;
       showScreen("screen-offers");
     }
 
@@ -628,7 +628,7 @@
         msg = "Špatně — zůstáváš na místě.";
       }
 
-      const hunterCorrect = Math.random() < 0.72;
+      const hunterCorrect = Math.random() < 0.80;
       if (hunterCorrect) {
         hunterPos++;
         msg += " Jáchym se posouvá o krok.";
@@ -655,11 +655,11 @@
       if (won) {
         document.getElementById("end-title").textContent = "Máš to v kapse";
         document.getElementById("end-desc").textContent =
-          `Vyhrála jsi. Odměna: ${REWARD}.`;
+          `Vyhrála jsi. ${REWARD}.`;
       } else {
-        document.getElementById("end-title").textContent = "Tentokrát tě dohnal";
+        document.getElementById("end-title").textContent = "Jseš noob";
         document.getElementById("end-desc").textContent =
-          `Můžeš si dát odvetu — a na odměně (${REWARD}) se stejně domluvíme.`;
+          "Tentokrát tě dohnal, ale můžeš si dát odvetu.";
       }
       showScreen("screen-end");
     }
