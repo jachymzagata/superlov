@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUPER Superlov — Pro Steli k Vánocům</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg-noir: #09090b;
+      --bg-card: #121216;
+      --bg-elevated: #1b1b22;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dim: rgba(212, 175, 55, 0.28);
+      --text-main: #f4f1ea;
+      --text-muted: #9e9a90;
+      --success: #4a9e74;
+      --danger: #d94a54;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.12) 0%, transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(212, 175, 55, 0.05) 0%, transparent 45%),
+        var(--bg-noir);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-dim);
+      border-radius: 16px;
+      padding: 36px 26px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(243, 229, 171, 0.15);
+      position: relative;
+    }
+
+    .music-toggle {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(27, 27, 34, 0.9);
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-light);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: all 0.2s;
+    }
+    .music-toggle:hover { border-color: var(--gold); background: rgba(212, 175, 55, 0.12); }
+
+    .dedication {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
+      color: var(--gold);
+      text-align: center;
+      font-size: 1.05rem;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 2.3rem;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: linear-gradient(135deg, #fff8dc 0%, var(--gold) 55%, #9e7b18 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      color: var(--gold-light);
+      text-align: center;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 14px auto 20px;
+    }
+
+    p {
+      color: var(--text-muted);
+      line-height: 1.6;
+      text-align: center;
+      margin-bottom: 22px;
+      font-size: 0.96rem;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.4s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--gold);
+      font-size: 0.96rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      color: #0e0d0a;
+      background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 100%);
+      transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
+      margin-bottom: 10px;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--gold-dim);
+      color: var(--gold-light);
+    }
+    .btn-outline:hover { background: rgba(212, 175, 55, 0.08); box-shadow: none; }
+
+    .btn-dark {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: var(--text-main);
+    }
+    .btn-dark:hover { border-color: var(--gold); box-shadow: none; }
+
+    .btn-small {
+      display: inline-block;
+      width: auto;
+      padding: 7px 14px;
+      font-size: 0.78rem;
+      margin-bottom: 0;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 10px 0 18px;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .timer { color: var(--gold-light); font-variant-numeric: tabular-nums; }
+    .timer.urgent { color: #e06c75; }
+    .bank { color: var(--gold); }
+
+    .question-box {
+      background: rgba(9, 9, 11, 0.75);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      border-radius: 12px;
+      padding: 24px 20px;
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.18rem;
+      line-height: 1.48;
+      text-align: center;
+      margin-bottom: 16px;
+      min-height: 100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-main);
+    }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+
+    .opt-btn {
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .opt-btn:hover:not(:disabled) { background: #24242d; border-color: var(--gold); }
+    .opt-btn.correct { background: rgba(74, 158, 116, 0.22); border-color: var(--success); color: #a8f0cb; }
+    .opt-btn.wrong { background: rgba(217, 74, 84, 0.22); border-color: var(--danger); color: #f7b0b5; }
+    .opt-btn.eliminated { opacity: 0.25; text-decoration: line-through; pointer-events: none; }
+
+    /* Vylepšený vizuál žebříčku proti Lovci */
+    .duel-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding: 0 4px;
+    }
+
+    .board {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 8px 0 20px;
+      padding: 12px;
+      background: rgba(9, 9, 11, 0.6);
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      border-radius: 12px;
+    }
+
+    .step {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .step.player-pos {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.32), rgba(212, 175, 55, 0.08));
+      border-color: var(--gold);
+      color: var(--gold-light);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
+      transform: scale(1.015);
+    }
+
+    .step.hunter-pos {
+      background: linear-gradient(90deg, rgba(217, 74, 84, 0.35), rgba(217, 74, 84, 0.08));
+      border-color: var(--danger);
+      color: #ffbcc0;
+      box-shadow: 0 0 16px rgba(217, 74, 84, 0.22);
+    }
+
+    .step.finish {
+      background: linear-gradient(90deg, rgba(74, 158, 116, 0.22), rgba(74, 158, 116, 0.1));
+      border: 1px solid var(--success);
+      color: #a8f0cb;
+      justify-content: center;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-left: 6px;
+      font-weight: 700;
+    }
+    .badge-player { background: var(--gold); color: #0e0d0a; }
+    .badge-hunter { background: var(--danger); color: #fff; }
+
+    .offer-grid { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+
+    .status-msg {
+      text-align: center;
+      font-size: 0.92rem;
+      min-height: 22px;
+      color: var(--gold-light);
+      margin-top: 14px;
+      font-style: italic;
+    }
+
+    .result-box {
+      background: rgba(9, 9, 11, 0.75);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+      margin: 18px 0 22px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Nahraj vedle index.html na GitHub soubor hudba.mp3 -->
+  <audio id="bgMusic" src="hudba.mp3" loop preload="auto"></audio>
+
+  <div class="app">
+    <button class="music-toggle" id="musicBtn" onclick="toggleMusic()">♫ Hudba</button>
+
+    <!-- ÚVOD -->
+    <div id="screen-start" class="screen active">
+      <div class="dedication">Pro Steli k Vánocům</div>
+      <h1>SUPER Superlov</h1>
+      <div class="divider"></div>
+      <p>
+        Žádné obyčejné dárky pod stromečkem. Čeká tě rychlá rozehřávačka a pak souboj na žebříčku proti Lovci Jáchymovi. 
+        Otázky se pokaždé náhodně zamíchají, takže můžeš hrát klidně víckrát.
+      </p>
+      <button class="btn" onclick="startRound1()">Spustit 1. kolo</button>
+    </div>
+
+    <!-- 1. KOLO -->
+    <div id="screen-r1" class="screen">
+      <div class="top-bar">
+        <span>1. kolo</span>
+        <span class="timer" id="r1-timer">60 s</span>
+        <span class="bank" id="r1-bank">0 Kč</span>
+      </div>
+      <div class="question-box" id="r1-question"></div>
+      <div class="options" id="r1-options"></div>
+      <div class="status-msg" id="r1-status"></div>
+    </div>
+
+    <!-- VÝBĚR NABÍDKY -->
+    <div id="screen-offers" class="screen">
+      <h2>Nabídky Lovce Jáchyma</h2>
+      <div class="divider"></div>
+      <p id="offers-intro"></p>
+      <div class="offer-grid" id="offer-buttons"></div>
+    </div>
+
+    <!-- 2. KOLO -->
+    <div id="screen-r2" class="screen">
+      <div class="top-bar">
+        <span>Lovec: <strong style="color:#ff8088">Jáchym</strong></span>
+        <span class="bank" id="r2-prize-label"></span>
+      </div>
+      <div class="duel-meta">
+        <span id="gap-label">Náskok: 2 pole</span>
+        <button class="btn btn-outline btn-small" id="lifelineBtn" onclick="useLifeline()">Nápověda 50:50</button>
+      </div>
+      <div class="board" id="board"></div>
+      <div class="question-box" id="r2-question"></div>
+      <div class="options" id="r2-options"></div>
+      <div class="status-msg" id="r2-status"></div>
+    </div>
+
+    <!-- VÝSLEDEK -->
+    <div id="screen-end" class="screen">
+      <div class="dedication">Konec hry</div>
+      <h1 id="end-title"></h1>
+      <div class="divider"></div>
+      <div class="result-box">
+        <p id="end-desc" style="color:var(--text-main); margin-bottom:0; font-size:1.05rem;"></p>
+      </div>
+      <button class="btn" onclick="startRound1()">Hrát znovu (jiné otázky)</button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       ODMĚNY A OTÁZKY (snadno si je upravíš nebo dopíšeš další)
+       ===================================================================== */
+    const REWARDS = {
+      low:    "Káva + zákusek (doladíš)",
+      medium: "Společná večeře (doladíš)",
+      high:   "Filmový večer + překvapení (doladíš)"
+    };
+
+    const ROUND1_POOL = [
+      { q: "Který francouzský spisovatel je autorem románu Paní Bovaryová?", opts: ["Gustave Flaubert", "Émile Zola", "Honoré de Balzac"], correct: 0 },
+      { q: "Jaká je hodnota výrazu log₂(32)?", opts: ["4", "5", "6"], correct: 1 },
+      { q: "Který režisér natočil film Pulp Fiction: Historky z podsvětí?", opts: ["Martin Scorsese", "Steven Spielberg", "Quentin Tarantino"], correct: 2 },
+      { q: "Který český skladatel napsal operu Rusalka?", opts: ["Bedřich Smetana", "Antonín Dvořák", "Leoš Janáček"], correct: 1 },
+      { q: "Jak se jmenuje hlavní postava v povídce Proměna od Franze Kafky?", opts: ["Josef K.", "Gregor Samsa", "Meursault"], correct: 1 },
+      { q: "Kolik je sin(30°)?", opts: ["1/2", "√2 / 2", "√3 / 2"], correct: 0 },
+      { q: "Kdo napsal román Velký Gatsby?", opts: ["Ernest Hemingway", "F. Scott Fitzgerald", "John Steinbeck"], correct: 1 },
+      { q: "Který skladatel složil cyklus symfonických básní Má vlast?", opts: ["Antonín Dvořák", "Bedřich Smetana", "Bohuslav Martinů"], correct: 1 },
+      { q: "Jaký je výsledek výrazu 3! (faktoriál čísla 3)?", opts: ["3", "6", "9"], correct: 1 },
+      { q: "Ve kterém městě se odehrává děj románu Cizinec od Alberta Camuse?", opts: ["Paříž", "Marseille", "Alžír"], correct: 2 }
+    ];
+
+    const ROUND2_POOL = [
+      { q: "Který skladatel je autorem známé klavírní skladby Pro Elišku a 9. symfonie?", opts: ["Ludwig van Beethoven", "Wolfgang Amadeus Mozart", "Frédéric Chopin"], correct: 0 },
+      { q: "Ve kterém románu Fjodora Dostojevského vystupuje student Rodion Raskolnikov?", opts: ["Bratři Karamazovi", "Idiot", "Zločin a trest"], correct: 2 },
+      { q: "V jakém roce měl premiéru první díl filmové trilogie Kmotr?", opts: ["1968", "1972", "1979"], correct: 1 },
+      { q: "Který hudební směr je spojen především se jmény Claude Debussy a Maurice Ravel?", opts: ["Baroko", "Romantismus", "Impresionismus"], correct: 2 },
+      { q: "Kolik existuje způsobů, jak seřadit 4 různé knihy do řady na poličce?", opts: ["12", "16", "24"], correct: 2 },
+      { q: "Kdo napsal dystopický román Konec civilizace (Brave New World)?", opts: ["George Orwell", "Aldous Huxley", "Ray Bradbury"], correct: 1 },
+      { q: "Kolik Oscarů vyhrál film Titanic (1997)?", opts: ["9", "11", "13"], correct: 1 },
+      { q: "Jaké tempo označuje začátek Mozartovy Malé noční hudby?", opts: ["Allegro", "Adagio", "Largo"], correct: 0 },
+      { q: "Když hodíš dvěma šestistěnnými kostkami, jaká je pravděpodobnost, že padne součet 10?", opts: ["1 / 12", "1 / 9", "1 / 6"], correct: 0 },
+      { q: "Který autor napsal román Mistr a Markétka?", opts: ["Michail Bulgakov", "Boris Pasternak", "Alexandr Solženicyn"], correct: 0 },
+      { q: "Kdo složil operu La Traviata a Nabucco?", opts: ["Giacomo Puccini", "Giuseppe Verdi", "Gioacchino Rossini"], correct: 1 },
+      { q: "Jaká je první derivace funkce f(x) = x³?", opts: ["3x", "3x²", "x²"], correct: 1 },
+      { q: "Kdo režíroval film Vykoupení z věznice Shawshank?", opts: ["Frank Darabont", "Robert Zemeckis", "David Fincher"], correct: 0 },
+      { q: "Jak se jmenuje sestra hlavního hrdiny v tragédii Antigona od Sofokla?", opts: ["Isméné", "Élektra", "Médeia"], correct: 0 }
+    ];
+
+    /* ================= OVLÁDÁNÍ MP3 HUDBY ================= */
+    const bgMusic = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+    bgMusic.volume = 0.35;
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+          musicBtn.textContent = "❚❚ Hudba";
+        }).catch(() => {
+          musicBtn.textContent = "Chybí hudba.mp3";
+        });
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = "♫ Hudba";
+      }
+    }
+
+    /* ================= LOGIKA HRY ================= */
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    let r1Set = [], r2Set = [];
+    let r1Index = 0, r1Bank = 0, r1Time = 60, r1TimerId = null;
+    let playerPos = 2, hunterPos = 0, chosenReward = "", r2Index = 0;
+    let lifelineUsed = false;
+    const FINISH_POS = 7;
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function startRound1() {
+      clearInterval(r1TimerId);
+      r1Set = shuffle(ROUND1_POOL).slice(0, 6);
+      r2Set = shuffle(ROUND2_POOL);
+
+      r1Index = 0; r1Bank = 0; r1Time = 60;
+      document.getElementById("r1-bank").textContent = "0 Kč";
+      const timerEl = document.getElementById("r1-timer");
+      timerEl.textContent = "60 s";
+      timerEl.classList.remove("urgent");
+      showScreen("screen-r1");
+      renderR1();
+
+      r1TimerId = setInterval(() => {
+        r1Time--;
+        timerEl.textContent = r1Time + " s";
+        if (r1Time <= 10 && r1Time > 0) timerEl.classList.add("urgent");
+        if (r1Time <= 0) {
+          clearInterval(r1TimerId);
+          goToOffers();
+        }
+      }, 1000);
+    }
+
+    function renderR1() {
+      if (r1Index >= r1Set.length) {
+        clearInterval(r1TimerId);
+        goToOffers();
+        return;
+      }
+      const q = r1Set[r1Index];
+      document.getElementById("r1-question").textContent = q.q;
+      document.getElementById("r1-status").textContent = "";
+      const box = document.getElementById("r1-options");
+      box.innerHTML = "";
+      q.opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.onclick = () => answerR1(i, btn);
+        box.appendChild(btn);
+      });
+    }
+
+    function answerR1(choice, btn) {
+      const q = r1Set[r1Index];
+      const allBtns = document.querySelectorAll("#r1-options .opt-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      if (choice === q.correct) {
+        btn.classList.add("correct");
+        r1Bank += 10000;
+        document.getElementById("r1-bank").textContent = r1Bank.toLocaleString("cs-CZ") + " Kč";
+        document.getElementById("r1-status").textContent = "Správně! +10 000 Kč";
+      } else {
+        btn.classList.add("wrong");
+        allBtns[q.correct].classList.add("correct");
+        document.getElementById("r1-status").textContent = "Vedle — jede se dál.";
+      }
+      setTimeout(() => { r1Index++; renderR1(); }, 950);
+    }
+
+    function goToOffers() {
+      document.getElementById("offers-intro").textContent =
+        `V 1. kole jsi nasbírala ${r1Bank.toLocaleString("cs-CZ")} Kč. Vyber si, odkud na žebříčku začneš proti Jáchymovi:`;
+      const container = document.getElementById("offer-buttons");
+      container.innerHTML = "";
+
+      const offers = [
+        { cls: "",            label: `Vyšší nabídka: ${REWARDS.high}`,     start: 1, reward: REWARDS.high },
+        { cls: "btn-dark",    label: `Střední nabídka: ${REWARDS.medium}`, start: 2, reward: REWARDS.medium },
+        { cls: "btn-outline", label: `Nižší nabídka: ${REWARDS.low}`,      start: 3, reward: REWARDS.low }
+      ];
+      offers.forEach(o => {
+        const b = document.createElement("button");
+        b.className = "btn " + o.cls;
+        b.textContent = o.label;
+        b.onclick = () => startRound2(o.start, o.reward);
+        container.appendChild(b);
+      });
+      showScreen("screen-offers");
+    }
+
+    function startRound2(startPos, reward) {
+      playerPos = startPos;
+      hunterPos = 0;
+      chosenReward = reward;
+      r2Index = 0;
+      lifelineUsed = false;
+      const lBtn = document.getElementById("lifelineBtn");
+      lBtn.disabled = false;
+      lBtn.textContent = "Nápověda 50:50";
+      document.getElementById("r2-prize-label").textContent = chosenReward;
+      showScreen("screen-r2");
+      renderBoard();
+      renderR2();
+    }
+
+    function useLifeline() {
+      if (lifelineUsed) return;
+      const q = r2Set[r2Index % r2Set.length];
+      const wrongIndices = [0, 1, 2].filter(i => i !== q.correct);
+      const toRemove = wrongIndices[Math.floor(Math.random() * wrongIndices.length)];
+      const btns = document.querySelectorAll("#r2-options .opt-btn");
+      if (btns[toRemove]) {
+        btns[toRemove].classList.add("eliminated");
+        lifelineUsed = true;
+        const lBtn = document.getElementById("lifelineBtn");
+        lBtn.disabled = true;
+        lBtn.textContent = "50:50 použito";
+      }
+    }
+
+    function renderBoard() {
+      const board = document.getElementById("board");
+      board.innerHTML = "";
+      const gap = playerPos - hunterPos;
+      document.getElementById("gap-label").textContent =
+        gap > 1 ? `Náskok: ${gap} pole` : (gap === 1 ? "Pozor, je hned za tebou!" : "Srovnáno!");
+
+      for (let i = 0; i <= FINISH_POS; i++) {
+        const div = document.createElement("div");
+        if (i === FINISH_POS) {
+          div.className = "step finish";
+          div.textContent = "Cíl — Výhra";
+        } else {
+          div.className = "step";
+          let badges = "";
+          if (i === hunterPos) {
+            div.classList.add("hunter-pos");
+            badges += `<span class="badge badge-hunter">Lovec Jáchym</span>`;
+          }
+          if (i === playerPos) {
+            div.classList.add("player-pos");
+            badges += `<span class="badge badge-player">Steli</span>`;
+          }
+          div.innerHTML = `<span>${i + 1}</span><span>${badges}</span>`;
+        }
+        board.appendChild(div);
+      }
+    }
+
+    function renderR2() {
+      const q = r2Set[r2Index % r2Set.length];
+      document.getElementById("r2-question").textContent = q.q;
+      document.getElementById("r2-status").textContent = "";
+      const box = document.getElementById("r2-options");
+      box.innerHTML = "";
+      q.opts.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.textContent = opt;
+        btn.onclick = () => answerR2(i, btn);
+        box.appendChild(btn);
+      });
+    }
+
+    function answerR2(choice, btn) {
+      const q = r2Set[r2Index % r2Set.length];
+      const allBtns = document.querySelectorAll("#r2-options .opt-btn");
+      allBtns.forEach(b => b.disabled = true);
+
+      let msg = "";
+      if (choice === q.correct) {
+        btn.classList.add("correct");
+        playerPos++;
+        msg = "Správně! O krok blíž k cíli.";
+      } else {
+        btn.classList.add("wrong");
+        allBtns[q.correct].classList.add("correct");
+        msg = "Tady to nevyšlo — zůstáváš na místě.";
+      }
+
+      const hunterCorrect = Math.random() < 0.72;
+      if (hunterCorrect) {
+        hunterPos++;
+        msg += " Lovec Jáchym se taky posouvá.";
+      } else {
+        msg += " Lovec Jáchym se spletl!";
+      }
+
+      document.getElementById("r2-status").textContent = msg;
+      renderBoard();
+
+      setTimeout(() => {
+        if (playerPos >= FINISH_POS) {
+          endGame(true);
+        } else if (hunterPos >= playerPos) {
+          endGame(false);
+        } else {
+          r2Index++;
+          renderR2();
+        }
+      }, 1500);
+    }
+
+    function endGame(won) {
+      if (won) {
+        document.getElementById("end-title").textContent = "Utekla jsi!";
+        document.getElementById("end-desc").textContent =
+          `Gratuluju, porazila jsi Lovce Jáchyma. Vyhráváš: ${chosenReward}.`;
+      } else {
+        document.getElementById("end-title").textContent = "Chycena!";
+        document.getElementById("end-desc").textContent =
+          `Lovec Jáchym tě tentokrát dohnal. Můžeš si dát odvetu — nebo se na odměně (${chosenReward}) stejně domluvíte.`;
+      }
+      showScreen("screen-end");
+    }
+  </script>
+</body>
+</html>
