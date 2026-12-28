@@ -310,7 +310,7 @@
       <h1>SUPER Superlov</h1>
       <div class="divider"></div>
       <p>
-        Nejprve rychlá rozehřávačka na 9 otázek a pak souboj na žebříčku. 
+        Nejprve rychlá rozehřávačka na a pak souboj na žebříčku. 
       </p>
       <button class="btn" onclick="startRound1()">Začít hru</button>
     </div>
@@ -320,7 +320,7 @@
       <div class="top-bar">
         <span>1. kolo</span>
         <span class="timer" id="r1-timer">90 s</span>
-        <span class="bank" id="r1-bank">0 Kč</span>
+        <span class="bank" id="r1-bank">0 bodů</span>
       </div>
       <div class="question-box" id="r1-question"></div>
       <div class="options" id="r1-options"></div>
@@ -375,7 +375,8 @@
        ===================================================================== */
     const GUARANTEED_R1 = [
       { q: "Jak se jmenuje tajemný cizinec (ďábel), který na začátku románu Mistr a Markétka navštíví Moskvu?", opts: ["Woland", "Korovjev", "Azazello"], correct: 0 },
-      { q: "Která organela v eukaryotické buňce je hlavním místem tvorby ATP (buněčného dýchání)?", opts: ["Ribozom", "Mitochondrie", "Golgiho aparát"], correct: 1 }
+      { q: "Která organela v eukaryotické buňce je hlavním místem tvorby ATP (buněčného dýchání)?", opts: ["Ribozom", "Mitochondrie", "Golgiho aparát"], correct: 1 },
+      { q: "Kdo je GOAT?", opts: ["Charlie Kirk", "Radek Šlechta", "Radka Kuntová"], correct: 2 }
     ];
 
     const GUARANTEED_R2 = [
@@ -471,7 +472,7 @@
       r2Set = shuffle([...GUARANTEED_R2, ...ROUND2_POOL]);
 
       r1Index = 0; r1Bank = 0; r1Time = 90;
-      document.getElementById("r1-bank").textContent = "0 Kč";
+      document.getElementById("r1-bank").textContent = "0 bodů";
       const timerEl = document.getElementById("r1-timer");
       timerEl.textContent = "90 s";
       timerEl.classList.remove("urgent");
@@ -516,9 +517,9 @@
 
       if (choice === q.correct) {
         btn.classList.add("correct");
-        r1Bank += 10000;
-        document.getElementById("r1-bank").textContent = r1Bank.toLocaleString("cs-CZ") + " Kč";
-        document.getElementById("r1-status").textContent = "Správně (+10 000 Kč)";
+        r1Bank += 1;
+      document.getElementById("r1-bank").textContent = r1Bank + (r1Bank === 1 ? " bod" : (r1Bank >= 2 && r1Bank <= 4 ? " body" : " bodů"));
+      document.getElementById("r1-status").textContent = "Správně (+1 bod)";
       } else {
         btn.classList.add("wrong");
         allBtns[q.correct].classList.add("correct");
@@ -529,7 +530,7 @@
 
     function goToMiddle() {
       document.getElementById("offers-intro").textContent =
-        `V prvním kole máš ${r1Bank.toLocaleString("cs-CZ")} Kč. Teď začíná souboj na žebříčku o: ${REWARD}.`;
+      `V prvním kole jsi získala ${r1Bank} ${r1Bank === 1 ? "bod" : (r1Bank >= 2 && r1Bank <= 4 ? "body" : "bodů")}. Teď začíná souboj na žebříčku o: ${REWARD}.`;
       showScreen("screen-offers");
     }
 
