@@ -384,35 +384,38 @@
       medium: "Společná večeře (doladíš)",
       high:   "Filmový večer + překvapení (doladíš)"
     };
-
-    const ROUND1_POOL = [
-      { q: "Který francouzský spisovatel je autorem románu Paní Bovaryová?", opts: ["Gustave Flaubert", "Émile Zola", "Honoré de Balzac"], correct: 0 },
+const ROUND1_POOL = [
+      { q: "Jak se jmenuje tajemný cizinec (ďábel), který na začátku románu Mistr a Markétka navštíví Moskvu?", opts: ["Woland", "Korovjev", "Azazello"], correct: 0 },
       { q: "Jaká je hodnota výrazu log₂(32)?", opts: ["4", "5", "6"], correct: 1 },
-      { q: "Který režisér natočil film Pulp Fiction: Historky z podsvětí?", opts: ["Martin Scorsese", "Steven Spielberg", "Quentin Tarantino"], correct: 2 },
+      { q: "Který režisér natočil film Pulp Fiction?", opts: ["Martin Scorsese", "Steven Spielberg", "Quentin Tarantino"], correct: 2 },
       { q: "Který český skladatel napsal operu Rusalka?", opts: ["Bedřich Smetana", "Antonín Dvořák", "Leoš Janáček"], correct: 1 },
-      { q: "Jak se jmenuje hlavní postava v povídce Proměna od Franze Kafky?", opts: ["Josef K.", "Gregor Samsa", "Meursault"], correct: 1 },
+      { q: "Ve kterém městě se odehrává děj románu Cizinec od Alberta Camuse?", opts: ["Paříž", "Marseille", "Alžír"], correct: 2 },
+      { q: "Jak se jmenuje pokusná myš v románu Růže pro Algernon od Daniela Keyese?", opts: ["Algernon", "Charlie", "Remy"], correct: 0 },
+      { q: "Jaký je výsledek výrazu 3! ?", opts: ["3", "6", "9"], correct: 1 },
+      { q: "Která organela v eukaryotické buňce je hlavním místem tvorby ATP (buněčného dýchání)?", opts: ["Ribozom", "Mitochondrie", "Golgiho aparát"], correct: 1 },
+      { q: "Kdo je autorem výroku „Myslím, tedy jsem“ (Cogito, ergo sum)?", opts: ["René Descartes", "Immanuel Kant", "Baruch Spinoza"], correct: 0 },
       { q: "Kolik je sin(30°)?", opts: ["1/2", "√2 / 2", "√3 / 2"], correct: 0 },
-      { q: "Kdo napsal román Velký Gatsby?", opts: ["Ernest Hemingway", "F. Scott Fitzgerald", "John Steinbeck"], correct: 1 },
       { q: "Který skladatel složil cyklus symfonických básní Má vlast?", opts: ["Antonín Dvořák", "Bedřich Smetana", "Bohuslav Martinů"], correct: 1 },
-      { q: "Jaký je výsledek výrazu 3! (faktoriál čísla 3)?", opts: ["3", "6", "9"], correct: 1 },
-      { q: "Ve kterém městě se odehrává děj románu Cizinec od Alberta Camuse?", opts: ["Paříž", "Marseille", "Alžír"], correct: 2 }
+      { q: "Jak se jmenuje vyšetřovatel, který ve Zločinu a trestu postupně odhaluje Raskolnikovovu vinu?", opts: ["Svidrigajlov", "Porfirij Petrovič", "Razumichin"], correct: 1 }
     ];
 
     const ROUND2_POOL = [
-      { q: "Který skladatel je autorem známé klavírní skladby Pro Elišku a 9. symfonie?", opts: ["Ludwig van Beethoven", "Wolfgang Amadeus Mozart", "Frédéric Chopin"], correct: 0 },
-      { q: "Ve kterém románu Fjodora Dostojevského vystupuje student Rodion Raskolnikov?", opts: ["Bratři Karamazovi", "Idiot", "Zločin a trest"], correct: 2 },
-      { q: "V jakém roce měl premiéru první díl filmové trilogie Kmotr?", opts: ["1968", "1972", "1979"], correct: 1 },
+      { q: "Jaké je hlavní motto na začátku Mistrova románu v díle Mistr a Markétka (co pronese ďábel Woland)?", opts: ["Rukopisy nehoří", "Všechno je povoleno", "Pravda je jen iluze"], correct: 0 },
+      { q: "V povídce Bílé noci od Dostojevského čeká Nastenka na svého snoubence přesně:", opts: ["Jeden rok", "Tři měsíce", "Dva roky"], correct: 0 },
+      { q: "Jak se jmenuje dívka v románu Zločin a trest, která Raskolnikovovi pomáhá k duchovní obrodě a následuje ho na Sibiř?", opts: ["Duňa", "Soňa Marmeladovová", "Aljona Ivanovna"], correct: 1 },
+      { q: "Jaké pH má vodný roztok, ve kterém je koncentrace iontů H₃O⁺ rovna 10⁻⁴ mol/l?", opts: ["pH 4", "pH 10", "pH 14"], correct: 0 },
+      { q: "Která dusíkatá báze se nachází v RNA, ale v DNA ji nahrazuje thymin?", opts: ["Cytosin", "Uracil", "Guanin"], correct: 1 },
+      { q: "Který filozof je autorem podobenství o jeskyni (stíny na stěně jako obraz smyslového světa)?", opts: ["Aristotelés", "Platón", "Sókratés"], correct: 1 },
+      { q: "V jakém roce měl premiéru první díl filmu The Godfather?", opts: ["1968", "1972", "1979"], correct: 1 },
+      { q: "Kdo režíroval film The Shawshank Redemption?", opts: ["Frank Darabont", "Robert Zemeckis", "David Fincher"], correct: 0 },
       { q: "Který hudební směr je spojen především se jmény Claude Debussy a Maurice Ravel?", opts: ["Baroko", "Romantismus", "Impresionismus"], correct: 2 },
-      { q: "Kolik existuje způsobů, jak seřadit 4 různé knihy do řady na poličce?", opts: ["12", "16", "24"], correct: 2 },
-      { q: "Kdo napsal dystopický román Konec civilizace (Brave New World)?", opts: ["George Orwell", "Aldous Huxley", "Ray Bradbury"], correct: 1 },
-      { q: "Kolik Oscarů vyhrál film Titanic (1997)?", opts: ["9", "11", "13"], correct: 1 },
-      { q: "Jaké tempo označuje začátek Mozartovy Malé noční hudby?", opts: ["Allegro", "Adagio", "Largo"], correct: 0 },
+      { q: "Kdo složil opery La Traviata a Nabucco?", opts: ["Giacomo Puccini", "Giuseppe Verdi", "Gioacchino Rossini"], correct: 1 },
+      { q: "Jaká je největší tepna v lidském těle, která odvádí okysličenou krev z levé srdeční komory?", opts: ["Dolní dutá žíla", "Aorta", "Plicnice"], correct: 1 },
+      { q: "Který chemický prvek má v periodické tabulce značku K a je klíčový pro vznik akčního potenciálu neuronů?", opts: ["Vápník", "Draslík", "Křemík"], correct: 1 },
       { q: "Když hodíš dvěma šestistěnnými kostkami, jaká je pravděpodobnost, že padne součet 10?", opts: ["1 / 12", "1 / 9", "1 / 6"], correct: 0 },
-      { q: "Který autor napsal román Mistr a Markétka?", opts: ["Michail Bulgakov", "Boris Pasternak", "Alexandr Solženicyn"], correct: 0 },
-      { q: "Kdo složil operu La Traviata a Nabucco?", opts: ["Giacomo Puccini", "Giuseppe Verdi", "Gioacchino Rossini"], correct: 1 },
-      { q: "Jaká je první derivace funkce f(x) = x³?", opts: ["3x", "3x²", "x²"], correct: 1 },
-      { q: "Kdo režíroval film Vykoupení z věznice Shawshank?", opts: ["Frank Darabont", "Robert Zemeckis", "David Fincher"], correct: 0 },
-      { q: "Jak se jmenuje sestra hlavního hrdiny v tragédii Antigona od Sofokla?", opts: ["Isméné", "Élektra", "Médeia"], correct: 0 }
+      { q: "Kolik existuje způsobů, jak seřadit 4 různé knihy do řady na poličce?", opts: ["12", "16", "24"], correct: 2 },
+      { q: "Který filozof formuloval koncept kategorického imperativu?", opts: ["Friedrich Nietzsche", "Immanuel Kant", "Arthur Schopenhauer"], correct: 1 },
+      { q: "Jakou roli hraje Charlie Gordon na začátku románu Růže pro Algernon, než podstoupí operaci?", opts: ["Pracuje v pekárně jako uklízeč", "Je knihovník", "Učí na základní škole"], correct: 0 }
     ];
 
     /* ================= OVLÁDÁNÍ MP3 HUDBY ================= */
